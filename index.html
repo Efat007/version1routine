@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Section</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial;
+  background:linear-gradient(180deg,#0f2027 0%, #203a43 50%, #2c5364 100%);
+  background-attachment: fixed;
+  color:white;
+  text-align:center;
+}
+
+/* LOGO */
+#logo{
+  width:45px;
+  margin:20px auto 12px;
+  display:block;
+  transition:transform 1.5s cubic-bezier(.4,0,.2,1);
+}
+
+/* start from left and slide to center */
+.logoFromLeft{
+  transform: translateX(-140px);
+}
+
+.mainTitle{
+  font-size:32px;
+  font-weight:bold;
+  margin-top:10px;
+  margin-bottom:8px;
+  color:#00c6ff;
+}
+
+.subTitle{
+  font-size:18px;
+  opacity:0.85;
+  margin-top:6px;
+  margin-bottom:20px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  padding:20px;
+}
+
+.btn{
+  background:linear-gradient(135deg,#ff512f,#dd2476);
+  padding:40px 0;
+  border-radius:20px;
+  font-size:28px;
+  font-weight:bold;
+  text-decoration:none;
+  color:white;
+  box-shadow:0 8px 20px rgba(0,0,0,0.5);
+}
+
+.btn:active{
+  transform:scale(0.95);
+}
+
+.credit{
+  margin:30px 0 15px;
+  font-size:13px;
+  color:#b8c7d9;
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<img src="cuet.png" id="logo">
+
+<div class="mainTitle">Routine of EEE 24</div>
+<div class="subTitle">Select Your Section</div>
+
+<div class="grid">
+  <a class="btn" href="week.html?sec=A1" onclick="localStorage.logoPos='left'">A1</a>
+  <a class="btn" href="week.html?sec=A2" onclick="localStorage.logoPos='left'">A2</a>
+  <a class="btn" href="week.html?sec=B1" onclick="localStorage.logoPos='left'">B1</a>
+  <a class="btn" href="week.html?sec=B2" onclick="localStorage.logoPos='left'">B2</a>
+  <a class="btn" href="week.html?sec=C1" onclick="localStorage.logoPos='left'">C1</a>
+  <a class="btn" href="week.html?sec=C2" onclick="localStorage.logoPos='left'">C2</a>
+</div>
+
+<div class="credit">
+Created by Emtiaz Mazumder Efat — C2 CR
+</div>
+
+<script>
+const logo = document.getElementById("logo");
+
+if(localStorage.logoPos==="left"){
+  logo.classList.add("logoFromLeft");
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      logo.classList.remove("logoFromLeft");
+      localStorage.logoPos="center";
+    });
+  });
+}
+</script>
+
+</body>
+</html>
